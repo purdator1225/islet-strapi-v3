@@ -156,6 +156,20 @@ export interface LayoutPortfolioGrid extends Struct.ComponentSchema {
   };
 }
 
+export interface SupperClubGallerySlide extends Struct.ComponentSchema {
+  collectionName: 'components_supper_club_gallery_slides';
+  info: {
+    description: 'One image in The Supper Club page slider';
+    displayName: 'Gallery Slide';
+    icon: 'picture';
+  };
+  attributes: {
+    alt_text: Schema.Attribute.String;
+    caption: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
@@ -166,6 +180,7 @@ declare module '@strapi/strapi' {
       'layout.grid-3-x-1': LayoutGrid3X1;
       'layout.grid-4-x-1': LayoutGrid4X1;
       'layout.portfolio-grid': LayoutPortfolioGrid;
+      'supper-club.gallery-slide': SupperClubGallerySlide;
     }
   }
 }

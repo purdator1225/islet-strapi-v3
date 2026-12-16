@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_supper_club_gallery_slides",
+  "info": {
+    "displayName": "Gallery Slide",
+    "icon": "picture",
+    "description": "One image in The Supper Club page slider"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "caption": {
+      "type": "string"
+    },
+    "alt_text": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

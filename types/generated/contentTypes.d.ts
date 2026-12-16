@@ -815,6 +815,42 @@ export interface ApiPortfolioPortfolio extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiSupperClubSupperClub extends Struct.SingleTypeSchema {
+  collectionName: 'supper_clubs';
+  info: {
+    description: 'Content for isletstudio.com/thesupperclub';
+    displayName: 'Supper Club Page';
+    pluralName: 'supper-clubs';
+    singularName: 'supper-club';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    gallery_eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'From the Night'>;
+    gallery_slides: Schema.Attribute.Component<
+      'supper-club.gallery-slide',
+      true
+    >;
+    gallery_title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Moments at the Table'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::supper-club.supper-club'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiTeamMemberTeamMember extends Struct.CollectionTypeSchema {
   collectionName: 'team_members';
   info: {
@@ -1370,6 +1406,7 @@ declare module '@strapi/strapi' {
       'api::portfolio-product.portfolio-product': ApiPortfolioProductPortfolioProduct;
       'api::portfolio-social-media.portfolio-social-media': ApiPortfolioSocialMediaPortfolioSocialMedia;
       'api::portfolio.portfolio': ApiPortfolioPortfolio;
+      'api::supper-club.supper-club': ApiSupperClubSupperClub;
       'api::team-member.team-member': ApiTeamMemberTeamMember;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
