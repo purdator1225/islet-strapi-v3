@@ -819,7 +819,7 @@ export interface ApiSupperClubSupperClub extends Struct.SingleTypeSchema {
   collectionName: 'supper_clubs';
   info: {
     description: 'Content for isletstudio.com/thesupperclub';
-    displayName: 'Supper Club Page';
+    displayName: 'Supper Club Gallery';
     pluralName: 'supper-clubs';
     singularName: 'supper-club';
   };
