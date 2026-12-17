@@ -1,0 +1,24 @@
+# Staging: staging-admin.isletstudio.com -> 127.0.0.1:1338
+# Run from ~/apps/strapi-staging on the server (branch: staging). Secrets live in ./.env (not in git).
+# Same image recipe as prod; uses the prod Postgres container (strapiDB) but its own database: strapi_staging.
+name: strapi-staging
+
+services:
+  strapi-staging:
+    container_name: strapi-staging
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    image: strapi-staging:latest
+    restart: always
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:1338:1337"
+    networks:
+      - strapi
+
+networks:
+  strapi:
+    external: true

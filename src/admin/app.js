@@ -1,6 +1,3 @@
-import React from "react";
-import GoLivePage from "./extensions/pages/GoLivePage";
-
 const config = {
   locales: [],
   translations: {},
@@ -8,20 +5,7 @@ const config = {
   notifications: { releases: false },
 };
 
-const bootstrap = (app) => {
-  // Register a custom page for Go Live functionality
-  app.addMenuLink({
-    to: "/go-live",
-    icon: () => "🚀",
-    intlLabel: {
-      id: "go-live.menu.title",
-      defaultMessage: "Go Live",
-    },
-    Component: async () => {
-      return GoLivePage;
-    },
-  });
-};
+const bootstrap = () => {};
 
 export default {
   config,
