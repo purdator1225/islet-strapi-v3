@@ -13,6 +13,14 @@
       "required": true,
       "allowedTypes": ["images"]
     },
+    "aspect_ratio": {
+      "type": "enumeration",
+      "enum": [
+        "Landscape 3:2",
+        "Portrait 4:5"
+      ],
+      "default": "Landscape 3:2"
+    },
     "caption": {
       "type": "string"
     },
