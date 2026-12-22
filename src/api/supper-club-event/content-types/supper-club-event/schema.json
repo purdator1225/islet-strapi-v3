@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "supper_club_events",
+  "info": {
+    "singularName": "supper-club-event",
+    "pluralName": "supper-club-events",
+    "displayName": "Supper Club Event",
+    "description": "One screening night. Each published event gets its own gallery tab on isletstudio.com/thesupperclub"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "date": {
+      "type": "date",
+      "required": true
+    },
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "supper-club.gallery-slide"
+    }
+  }
+}

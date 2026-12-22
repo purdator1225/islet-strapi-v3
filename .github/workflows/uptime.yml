@@ -1,0 +1,26 @@
+# Checks the sites every 15 minutes. If one is down, the run fails and GitHub
+# emails you. Runs from the main branch only.
+name: Uptime check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check prod and staging
+        run: |
+          fail=0
+          for url in \
+            https://admin.isletstudio.com/_health \
+            https://staging-admin.isletstudio.com/_health \
+            https://www.isletstudio.com \
+            https://staging.isletstudio.com; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 --retry 2 --retry-delay 15 "$url")
+            echo "$url -> $code"
+            case "$code" in 2*) ;; *) echo "::error::$url returned HTTP $code"; fail=1 ;; esac
+          done
+          exit $fail
