@@ -3,15 +3,18 @@
   "info": {
     "displayName": "Gallery Slide",
     "icon": "picture",
-    "description": "One image in The Supper Club page slider"
+    "description": "One image or Bunny Stream video in The Supper Club page slider"
   },
   "options": {},
   "attributes": {
     "image": {
       "type": "media",
       "multiple": false,
-      "required": true,
+      "required": false,
       "allowedTypes": ["images"]
+    },
+    "video_id_bunny": {
+      "type": "string"
     },
     "aspect_ratio": {
       "type": "enumeration",
