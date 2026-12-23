@@ -4,7 +4,6 @@
 // Granting `find` here means a fresh database (or a new deploy) doesn't need
 // the permission ticked by hand in Settings → Roles → Public.
 const PUBLIC_READ_ACTIONS = [
-  'api::supper-club.supper-club.find',
   'api::supper-club-event.supper-club-event.find',
 ];
 

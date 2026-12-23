@@ -503,46 +503,6 @@ export interface ApiClientClient extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiGoLiveGoLiveTrigger extends Struct.CollectionTypeSchema {
-  collectionName: 'go_live_triggers';
-  info: {
-    description: 'Tracks go-live webhook triggers';
-    displayName: 'Go Live Trigger';
-    pluralName: 'go-live-triggers';
-    singularName: 'go-live-trigger';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  pluginOptions: {
-    'content-manager': {
-      visible: false;
-    };
-    'content-type-builder': {
-      visible: false;
-    };
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::go-live.go-live-trigger'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    status: Schema.Attribute.String;
-    triggeredAt: Schema.Attribute.DateTime;
-    triggeredBy: Schema.Attribute.String;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    webhookResponse: Schema.Attribute.JSON;
-  };
-}
-
 export interface ApiPortfolioCommercialPortfolioCommercial
   extends Struct.SingleTypeSchema {
   collectionName: 'portfolio_commercials';
@@ -815,13 +775,14 @@ export interface ApiPortfolioPortfolio extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiSupperClubSupperClub extends Struct.SingleTypeSchema {
-  collectionName: 'supper_clubs';
+export interface ApiSupperClubEventSupperClubEvent
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'supper_club_events';
   info: {
-    description: 'Content for isletstudio.com/thesupperclub';
-    displayName: 'Supper Club Gallery';
-    pluralName: 'supper-clubs';
-    singularName: 'supper-club';
+    description: 'One screening night. Each published event gets its own gallery tab on isletstudio.com/thesupperclub';
+    displayName: 'Supper Club Event';
+    pluralName: 'supper-club-events';
+    singularName: 'supper-club-event';
   };
   options: {
     draftAndPublish: true;
@@ -830,21 +791,16 @@ export interface ApiSupperClubSupperClub extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    gallery_eyebrow: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'From the Night'>;
-    gallery_slides: Schema.Attribute.Component<
-      'supper-club.gallery-slide',
-      true
-    >;
-    gallery_title: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Moments at the Table'>;
+    date: Schema.Attribute.Date & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
-      'api::supper-club.supper-club'
+      'api::supper-club-event.supper-club-event'
     > &
       Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    slides: Schema.Attribute.Component<'supper-club.gallery-slide', true>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1398,7 +1354,6 @@ declare module '@strapi/strapi' {
       'api::case-study.case-study': ApiCaseStudyCaseStudy;
       'api::category.category': ApiCategoryCategory;
       'api::client.client': ApiClientClient;
-      'api::go-live.go-live-trigger': ApiGoLiveGoLiveTrigger;
       'api::portfolio-commercial.portfolio-commercial': ApiPortfolioCommercialPortfolioCommercial;
       'api::portfolio-corporate.portfolio-corporate': ApiPortfolioCorporatePortfolioCorporate;
       'api::portfolio-documentary.portfolio-documentary': ApiPortfolioDocumentaryPortfolioDocumentary;
@@ -1406,7 +1361,7 @@ declare module '@strapi/strapi' {
       'api::portfolio-product.portfolio-product': ApiPortfolioProductPortfolioProduct;
       'api::portfolio-social-media.portfolio-social-media': ApiPortfolioSocialMediaPortfolioSocialMedia;
       'api::portfolio.portfolio': ApiPortfolioPortfolio;
-      'api::supper-club.supper-club': ApiSupperClubSupperClub;
+      'api::supper-club-event.supper-club-event': ApiSupperClubEventSupperClubEvent;
       'api::team-member.team-member': ApiTeamMemberTeamMember;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
