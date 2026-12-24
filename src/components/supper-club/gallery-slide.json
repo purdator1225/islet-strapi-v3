@@ -20,7 +20,8 @@
       "type": "enumeration",
       "enum": [
         "Landscape 3:2",
-        "Portrait 4:5"
+        "Portrait 4:5",
+        "Vertical 9:16"
       ],
       "default": "Landscape 3:2"
     },

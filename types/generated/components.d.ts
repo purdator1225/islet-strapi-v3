@@ -159,14 +159,19 @@ export interface LayoutPortfolioGrid extends Struct.ComponentSchema {
 export interface SupperClubGallerySlide extends Struct.ComponentSchema {
   collectionName: 'components_supper_club_gallery_slides';
   info: {
-    description: 'One image in The Supper Club page slider';
+    description: 'One image or Bunny Stream video in The Supper Club page slider';
     displayName: 'Gallery Slide';
     icon: 'picture';
   };
   attributes: {
     alt_text: Schema.Attribute.String;
+    aspect_ratio: Schema.Attribute.Enumeration<
+      ['Landscape 3:2', 'Portrait 4:5', 'Vertical 9:16']
+    > &
+      Schema.Attribute.DefaultTo<'Landscape 3:2'>;
     caption: Schema.Attribute.String;
-    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    video_id_bunny: Schema.Attribute.String;
   };
 }
 
