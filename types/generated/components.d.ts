@@ -166,7 +166,7 @@ export interface SupperClubGallerySlide extends Struct.ComponentSchema {
   attributes: {
     alt_text: Schema.Attribute.String;
     aspect_ratio: Schema.Attribute.Enumeration<
-      ['Landscape 3:2', 'Portrait 4:5']
+      ['Landscape 3:2', 'Portrait 4:5', 'Vertical 9:16']
     > &
       Schema.Attribute.DefaultTo<'Landscape 3:2'>;
     caption: Schema.Attribute.String;
